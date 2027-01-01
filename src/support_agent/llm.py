@@ -9,10 +9,10 @@ from support_agent import config
 
 
 @lru_cache(maxsize=8)
-def model(seed: int = 0) -> BaseChatModel:
+def model(seed: int = 0, temperature: float = 0) -> BaseChatModel:
     if config.LLM_PROVIDER == "ollama":
         options = {
-            "temperature": 0,
+            "temperature": temperature,
             "seed": seed,
             "num_ctx": 8192,
             "num_predict": 400,

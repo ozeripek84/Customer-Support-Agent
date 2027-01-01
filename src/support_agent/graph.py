@@ -152,7 +152,9 @@ def build(shop: Shop, model: BaseChatModel, checkpointer=None, search=policies.s
         return {"intent": intent, "_tokens": tokens}
 
     def write(state: State) -> dict:
-        ask = f"Evidence\n{evidence_text(state)}\n\nQuestion: {state['question']}"
+        evidence = evidence_text(state)
+        labels = " ".join(f"[{x}]" for x in dict.fromkeys(LABEL.findall(evidence)))
+        ask = f"Evidence\n{evidence}\n\nThe only labels are {labels}\n\nQuestion: {state['question']}"
         if state.get("problems"):
             ask += (
                 f"\n\nYour last answer was: {state['draft']}\n"

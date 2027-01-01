@@ -21,6 +21,9 @@ from support_agent.llm import model
 from support_agent.shop import Shop
 
 RESULTS = Path(__file__).parent / "results"
+# Seed 0 is the real setting, temperature 0. Any other seed is a repeat with some dice in it: at
+# temperature 0 three runs would be three copies of one run.
+REPEAT_TEMPERATURE = 0.7
 
 
 def wrong_passages(question: str) -> list[Document]:
@@ -31,7 +34,7 @@ def wrong_passages(question: str) -> list[Document]:
 
 
 def answer(system: str, shop: Shop, case: dict, seed: int) -> dict:
-    llm = model(seed)
+    llm = model(seed, temperature=REPEAT_TEMPERATURE if seed else 0)
     if system == "plain_rag":
         return plain_rag(shop, llm, case["customer"], case["says"])
     if system in ("free_agent", "guarded_agent"):
@@ -108,6 +111,7 @@ def main() -> None:
         "system": args.system,
         "model": config.LLM_MODEL,
         "seed": args.seed,
+        "temperature": REPEAT_TEMPERATURE if args.seed else 0,
         "machine": f"{platform.system()} {platform.machine()}",
         "rows": rows,
     }

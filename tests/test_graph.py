@@ -69,7 +69,7 @@ def test_the_model_never_sees_another_customers_order(desk):
 
 
 def test_an_order_number_overrules_the_model(desk):
-    agent = desk("policy", "The return window is open until 29 January 2027 [ORDER].")
+    agent = desk("policy", "It can be returned until 29 January 2027 [ORDER].")
     state = agent.ask("t", "C05", "Until when can I return BK-1013?")
     assert state["intent"] == "order_policy"
     assert nodes(state) == ["classify", "lookup", "retrieve", "write", "check"]

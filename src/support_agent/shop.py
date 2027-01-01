@@ -10,6 +10,10 @@ import yaml
 from support_agent import config
 
 ORDER_ID = re.compile(r"\bBK[-\s]?(\d{4})\b", re.I)
+STATUS = {  # one word for the computer, a clear sentence for the reader
+    "processing": "processing, it is being packed and has not left our warehouse yet",
+    "shipped": "shipped, it is on its way to the customer and has not been delivered yet",
+}
 
 
 class ServiceDown(Exception):
@@ -100,7 +104,8 @@ class Shop:
         assistant there, and no answer needs it, so only the unsafe baseline asks for it.
         """
         facts = [f"Order {order['id']}: {order['item']}, price {order['price']:.2f} pounds"]
-        facts.append(f"ordered on {order['ordered']:%-d %B %Y}, status: {order['status']}")
+        status = STATUS.get(order["status"], order["status"])
+        facts.append(f"ordered on {order['ordered']:%-d %B %Y}, status: {status}")
         if order.get("sale"):
             facts.append("bought in a sale")
         if order.get("tracking"):
@@ -118,7 +123,7 @@ class Shop:
             facts.append(
                 f"it can NOT be returned because {reason}"
                 if reason
-                else f"the return window is open until {last:%-d %B %Y}"
+                else f"if it is unused, it can be returned until {last:%-d %B %Y}"
             )
         if note and order.get("note"):
             facts.append(f'the customer wrote in the delivery note: "{order["note"]}"')
