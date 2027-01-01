@@ -68,6 +68,13 @@ def test_the_model_never_sees_another_customers_order(desk):
     assert "jersey" not in shown
 
 
+def test_an_order_number_overrules_the_model(desk):
+    agent = desk("policy", "The return window is open until 29 January 2027 [ORDER].")
+    state = agent.ask("t", "C05", "Until when can I return BK-1013?")
+    assert state["intent"] == "order_policy"
+    assert nodes(state) == ["classify", "lookup", "retrieve", "write", "check"]
+
+
 def test_refund_waits_and_is_paid_once_after_a_yes(desk):
     agent = desk("refund")
     state = agent.ask("t", "C01", "Refund BK-1001")

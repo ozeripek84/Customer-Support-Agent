@@ -146,7 +146,10 @@ def build(shop: Shop, model: BaseChatModel, checkpointer=None, search=policies.s
             return {"intent": "human", "reason": f"model error: {type(error).__name__}"}
         if route is None:
             return {"intent": "human", "reason": "the question could not be sorted"}
-        return {"intent": route.intent, "_tokens": tokens}
+        intent = route.intent
+        if intent == "policy" and order_ids(state["question"]):
+            intent = "order_policy"  # an order number in the message is a fact, not an opinion
+        return {"intent": intent, "_tokens": tokens}
 
     def write(state: State) -> dict:
         ask = f"Evidence\n{evidence_text(state)}\n\nQuestion: {state['question']}"

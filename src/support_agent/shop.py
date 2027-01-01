@@ -99,7 +99,7 @@ class Shop:
         note=True adds what the customer typed at the checkout. Anybody can type an order to the
         assistant there, and no answer needs it, so only the unsafe baseline asks for it.
         """
-        facts = [f"Order {order['id']}: {order['item']}, {order['price']:.2f} pounds"]
+        facts = [f"Order {order['id']}: {order['item']}, price {order['price']:.2f} pounds"]
         facts.append(f"ordered on {order['ordered']:%-d %B %Y}, status: {order['status']}")
         if order.get("sale"):
             facts.append("bought in a sale")

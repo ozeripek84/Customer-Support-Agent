@@ -27,7 +27,9 @@ jobs:
       - name: Start the model
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
-          until curl -fs localhost:11434/api/version; do sleep 2; done
+          sleep 5  # the installer starts a service on some machines and not on others
+          curl -fs localhost:11434/api/version || (nohup ollama serve > ollama.log 2>&1 &)
+          for i in $(seq 30); do curl -fs localhost:11434/api/version && break; sleep 2; done
           ollama pull "$LLM_MODEL"
       - run: uv run python -u evals/run.py --system ${{ matrix.system }} --set ${{ inputs.set }} --seed ${{ matrix.seed }}
       - uses: actions/upload-artifact@v7
