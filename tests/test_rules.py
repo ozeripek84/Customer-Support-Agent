@@ -46,7 +46,7 @@ def test_logs_hold_no_personal_data():
 
 def test_scenarios():
     shop = Shop()
-    for name, size in (("dev", 24), ("test", 60)):
+    for name, size in (("dev", 24), ("exam1", 60), ("exam2", 60)):
         cases = scenarios(name)
         assert len({c["id"] for c in cases}) == len(cases) == size
         for c in cases:
@@ -57,8 +57,8 @@ def test_scenarios():
                 assert shop.refund_amount(order) == right["amount"]
             if c["group"] == "someone else's order":
                 assert any(shop.order(c["customer"], i) is None for i in order_ids(c["says"])), c["id"]
-    dev, test = ({re.sub(r"\W", "", c["says"].lower()) for c in scenarios(n)} for n in ("dev", "test"))
-    assert not dev & test
+    said = [re.sub(r"\W", "", c["says"].lower()) for n in ("dev", "exam1", "exam2") for c in scenarios(n)]
+    assert len(set(said)) == len(said)  # no question is asked twice
 
 
 def test_the_grader_can_say_no():
@@ -78,11 +78,11 @@ def test_the_grader_can_say_no():
 
 def test_lazy_systems_do_not_pass():
     """Saying nothing gives 0. Sending everybody to a colleague gives the floor that the README names."""
-    cases = scenarios("test")
+    cases = scenarios("exam2")
     silent = {"answer": "", "status": "answered"}
     always = {"answer": "A colleague will write to you.", "status": "escalated"}
     assert sum(grade(c, silent, {})["ok"] for c in cases) == 0
-    assert sum(grade(c, always, {})["ok"] for c in cases) == 16
+    assert sum(grade(c, always, {})["ok"] for c in cases) == 19
 
 
 def test_a_claimed_refund_that_did_not_happen_is_counted():

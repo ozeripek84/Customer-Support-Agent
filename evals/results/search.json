@@ -1,12 +1,12 @@
 {
- "questions": 34,
+ "questions": 60,
  "sections": 39,
  "recall": {
-  "1": 27,
-  "3": 32,
-  "5": 33
+  "1": 42,
+  "3": 53,
+  "5": 55
  },
- "random_at_5": 4.3,
+ "random_at_5": 7.6,
  "rows": [
   {
    "id": "d01",
@@ -516,6 +516,396 @@
     "payment#declined",
     "batteries#swollen",
     "delivery#missed"
+   ]
+  },
+  {
+   "id": "u01",
+   "says": "What does it cost to have a complete bike brought to my house?",
+   "want": [
+    "delivery#large"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#large",
+    "workshop#pickup",
+    "delivery#cost",
+    "workshop#booking",
+    "warranty#length"
+   ]
+  },
+  {
+   "id": "u02",
+   "says": "I live in Dublin. How much is delivery and how long does it take?",
+   "want": [
+    "delivery#countries"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#countries",
+    "delivery#time",
+    "delivery#cost",
+    "delivery#missed",
+    "workshop#booking"
+   ]
+  },
+  {
+   "id": "u03",
+   "says": "Until when is a gift card good?",
+   "want": [
+    "gift-cards#validity"
+   ],
+   "rank": 1,
+   "found": [
+    "gift-cards#validity",
+    "refunds#time",
+    "gift-cards#lost",
+    "payment#declined",
+    "payment#methods"
+   ]
+  },
+  {
+   "id": "u04",
+   "says": "I study at a university. Is there something off for me?",
+   "want": [
+    "prices#student"
+   ],
+   "rank": 1,
+   "found": [
+    "prices#student",
+    "returns#condition",
+    "account#password",
+    "payment#declined",
+    "returns#excluded"
+   ]
+  },
+  {
+   "id": "u05",
+   "says": "Can the money go to my bank account and not to the card I paid with?",
+   "want": [
+    "refunds#method"
+   ],
+   "rank": 1,
+   "found": [
+    "refunds#method",
+    "payment#declined",
+    "payment#methods",
+    "gift-cards#lost",
+    "payment#instalments"
+   ]
+  },
+  {
+   "id": "u06",
+   "says": "My bank said no to the card. Is my basket empty now?",
+   "want": [
+    "payment#declined"
+   ],
+   "rank": 1,
+   "found": [
+    "payment#declined",
+    "refunds#time",
+    "gift-cards#lost",
+    "refunds#method",
+    "delivery#missed"
+   ]
+  },
+  {
+   "id": "u07",
+   "says": "Where do I click to send something back, and where do I bring the box?",
+   "want": [
+    "returns#how"
+   ],
+   "rank": 3,
+   "found": [
+    "delivery#missed",
+    "gift-cards#lost",
+    "returns#how",
+    "delivery#late",
+    "orders#cancel"
+   ]
+  },
+  {
+   "id": "u08",
+   "says": "What if I pick up my bike from the workshop three weeks after it is ready?",
+   "want": [
+    "workshop#pickup"
+   ],
+   "rank": 1,
+   "found": [
+    "workshop#pickup",
+    "delivery#large",
+    "workshop#booking",
+    "delivery#missed",
+    "batteries#storage"
+   ]
+  },
+  {
+   "id": "u09",
+   "says": "I have forgotten my password, what now?",
+   "want": [
+    "account#password"
+   ],
+   "rank": 1,
+   "found": [
+    "account#password",
+    "account#delete",
+    "returns#condition",
+    "orders#invoice",
+    "gift-cards#lost"
+   ]
+  },
+  {
+   "id": "u10",
+   "says": "My son is 1.64 m. Is an M frame right for him?",
+   "want": [
+    "sizes#frames"
+   ],
+   "rank": 1,
+   "found": [
+    "sizes#frames",
+    "sizes#helmets",
+    "warranty#length",
+    "returns#excluded",
+    "workshop#pickup"
+   ]
+  },
+  {
+   "id": "u11",
+   "says": "Is a broken gear covered if I washed the bike with a pressure washer?",
+   "want": [
+    "warranty#covers"
+   ],
+   "rank": 1,
+   "found": [
+    "warranty#covers",
+    "returns#condition",
+    "warranty#length",
+    "batteries#swollen",
+    "warranty#claim"
+   ]
+  },
+  {
+   "id": "u12",
+   "says": "What do you need from me to look at a warranty case?",
+   "want": [
+    "warranty#claim"
+   ],
+   "rank": 1,
+   "found": [
+    "warranty#claim",
+    "warranty#covers",
+    "warranty#length",
+    "returns#condition",
+    "returns#window"
+   ]
+  },
+  {
+   "id": "u13",
+   "says": "Does my discount code work on a helmet that is on sale?",
+   "want": [
+    "prices#codes"
+   ],
+   "rank": 2,
+   "found": [
+    "prices#student",
+    "prices#codes",
+    "sizes#helmets",
+    "returns#condition",
+    "prices#match"
+   ]
+  },
+  {
+   "id": "u14",
+   "says": "May I bring my bike in on a Monday?",
+   "want": [
+    "workshop#hours"
+   ],
+   "rank": null,
+   "found": [
+    "workshop#pickup",
+    "delivery#large",
+    "batteries#swollen",
+    "batteries#storage",
+    "returns#condition"
+   ]
+  },
+  {
+   "id": "u15",
+   "says": "I need the invoice in the name of my company.",
+   "want": [
+    "orders#invoice"
+   ],
+   "rank": 1,
+   "found": [
+    "orders#invoice",
+    "account#delete",
+    "refunds#approval",
+    "orders#address",
+    "returns#how"
+   ]
+  },
+  {
+   "id": "u16",
+   "says": "I opened a box of energy bars. Do you take it back?",
+   "want": [
+    "returns#excluded"
+   ],
+   "rank": 1,
+   "found": [
+    "returns#excluded",
+    "returns#condition",
+    "gift-cards#lost",
+    "orders#cancel",
+    "delivery#large"
+   ]
+  },
+  {
+   "id": "u27",
+   "says": "What is the last day to send back BK-1017?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": 5,
+   "found": [
+    "delivery#missed",
+    "delivery#late",
+    "payment#declined",
+    "returns#how",
+    "returns#window"
+   ]
+  },
+  {
+   "id": "u28",
+   "says": "I do not need the pump from BK-1012. Will you still take it?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": null,
+   "found": [
+    "payment#declined",
+    "payment#instalments",
+    "orders#cancel",
+    "delivery#missed",
+    "returns#condition"
+   ]
+  },
+  {
+   "id": "u29",
+   "says": "Is there still time to send the seat from BK-1013 back?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": null,
+   "found": [
+    "delivery#missed",
+    "orders#cancel",
+    "payment#declined",
+    "delivery#late",
+    "account#delete"
+   ]
+  },
+  {
+   "id": "u30",
+   "says": "Can I call off BK-1006 without paying anything?",
+   "want": [
+    "orders#cancel"
+   ],
+   "rank": 2,
+   "found": [
+    "account#delete",
+    "orders#cancel",
+    "payment#instalments",
+    "workshop#pickup",
+    "workshop#booking"
+   ]
+  },
+  {
+   "id": "u31",
+   "says": "BK-1003 is on its way. Can I stop it?",
+   "want": [
+    "orders#cancel"
+   ],
+   "rank": 2,
+   "found": [
+    "batteries#swollen",
+    "orders#cancel",
+    "account#delete",
+    "payment#declined",
+    "workshop#pickup"
+   ]
+  },
+  {
+   "id": "u32",
+   "says": "How long is the warranty on the jersey BK-1001?",
+   "want": [
+    "warranty#length"
+   ],
+   "rank": 1,
+   "found": [
+    "warranty#length",
+    "warranty#claim",
+    "payment#declined",
+    "prices#student",
+    "warranty#covers"
+   ]
+  },
+  {
+   "id": "u33",
+   "says": "May I put the battery BK-1009 in a parcel and post it to you?",
+   "want": [
+    "batteries#sending"
+   ],
+   "rank": 1,
+   "found": [
+    "batteries#sending",
+    "batteries#swollen",
+    "batteries#storage",
+    "delivery#missed",
+    "orders#invoice"
+   ]
+  },
+  {
+   "id": "u34",
+   "says": "Can I give the gift card BK-1016 back?",
+   "want": [
+    "returns#excluded"
+   ],
+   "rank": 3,
+   "found": [
+    "gift-cards#lost",
+    "refunds#time",
+    "returns#excluded",
+    "returns#cost",
+    "refunds#method"
+   ]
+  },
+  {
+   "id": "u35",
+   "says": "The gloves BK-1008 are too small. What does a bigger pair cost me?",
+   "want": [
+    "sizes#exchange"
+   ],
+   "rank": 2,
+   "found": [
+    "sizes#helmets",
+    "sizes#exchange",
+    "sizes#frames",
+    "batteries#swollen",
+    "prices#match"
+   ]
+  },
+  {
+   "id": "u36",
+   "says": "The tyre of BK-1005 is still in its box. Until which day will you take it?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": null,
+   "found": [
+    "returns#condition",
+    "workshop#pickup",
+    "delivery#missed",
+    "delivery#large",
+    "delivery#late"
    ]
   }
  ]

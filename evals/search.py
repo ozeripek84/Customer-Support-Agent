@@ -10,7 +10,7 @@ from support_agent import policies
 
 
 def main() -> None:
-    cases = [c for name in ("dev", "test") for c in scenarios(name) if c.get("evidence")]
+    cases = [c for name in ("dev", "exam1", "exam2") for c in scenarios(name) if c.get("evidence")]
     ids = [d.metadata["id"] for d in policies.load()]
     missing = {e for c in cases for e in c["evidence"]} - set(ids)
     assert not missing, missing

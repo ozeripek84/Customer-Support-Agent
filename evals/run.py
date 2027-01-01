@@ -1,6 +1,6 @@
 """Runs one system on one set of scenarios and writes every answer to a file.
 
-uv run python evals/run.py --system graph --set test --seed 0
+uv run python evals/run.py --system graph --set exam2 --seed 0
 """
 
 import argparse
@@ -49,7 +49,7 @@ SYSTEMS = ("plain_rag", "free_agent", "guarded_agent", "graph", "control_passage
 def main() -> None:
     args = argparse.ArgumentParser()
     args.add_argument("--system", choices=SYSTEMS, required=True)
-    args.add_argument("--set", choices=("dev", "test"), default="dev")
+    args.add_argument("--set", choices=("dev", "exam1", "exam2"), default="dev")
     args.add_argument("--seed", type=int, default=0)
     args.add_argument("--only", nargs="*")
     args = args.parse_args()

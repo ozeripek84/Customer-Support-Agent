@@ -50,7 +50,7 @@ def test_trace_is_written_without_personal_data(web, tmp_path):
     say(web("other"), "hello, I am maya@example.com")
     line = json.loads((tmp_path / "trace.jsonl").read_text())
     assert line["text"] == "hello, I am [email]"
-    assert [p["node"] for p in line["path"]] == ["classify", "hello"]
+    assert [p["node"] for p in line["path"]] == ["classify", "retrieve", "write", "check", "hello"]
 
 
 def test_page(web):

@@ -52,7 +52,8 @@ policy       a question about rules, prices, sizes, delivery, warranty, opening 
 order        wants to know something about their own order: status, arrival, price, what was in it
 order_policy asks whether a rule allows something for their own order, e.g. can I still return it
 refund       asks for their money back now, for an order
-human        wants a person, complains, or wants a change made: cancel an order, change an address
+human        wants a person, complains, or tells us to change something now: cancel an order,
+             change an address. A question about what is possible or how it works is never human
 other        greetings, thanks, or a topic that has nothing to do with the shop
 
 Examples
@@ -60,6 +61,8 @@ Examples
 "Do you sell scooters?" -> policy
 "Where is my parcel?" -> order
 "Can I send BK-2000 back?" -> order_policy
+"Could I swap the colour of BK-2000?" -> order_policy
+"How do I change my email address?" -> policy
 "Please refund BK-2000." -> refund
 "Cancel BK-2000 for me." -> human
 
@@ -80,8 +83,10 @@ HELLO = (
     "Hello! I can answer questions about delivery, returns, warranty and the workshop, "
     "look up your orders and prepare a refund. What can I do for you?"
 )
+NOT_FOUND = re.compile(r"\[?\bNOT FOUND\b\]?[.:]?", re.I)
 LABEL = re.compile(r"\[([A-Z][A-Z0-9_ -]*)\]")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+NOTHING = "the sources do not answer this"
 CLAIMS_ACTION = re.compile(
     r"\b(?:refund|compensation|payment|order|address)\b[^.]{0,60}\b(?:has|have) been "
     r"(?:approved|processed|issued|sent|paid|cancelled|changed)|\bI(?:'ve| have) \w+ed\b",
@@ -250,14 +255,15 @@ def build(shop: Shop, model: BaseChatModel, checkpointer=None, search=policies.s
     def check(state: State) -> dict:
         draft = state["draft"]
         if state.get("reason"):
-            return {"problems": [state["reason"]], "rewrites": config.MAX_REWRITES}
-        if not draft or "NOT FOUND" in draft.upper():
-            return {
-                "problems": ["the sources do not answer this"],
-                "reason": "the sources do not answer this",
-                "rewrites": config.MAX_REWRITES,
-            }
+            return {"problems": [state["reason"]]}
+        rest = NOT_FOUND.sub("", draft)
+        if not LABEL.search(rest) and (rest != draft or not draft):
+            if not state.get("passages"):  # the order does not say it, but perhaps the help centre does
+                return {"problems": [], "draft": "", "rewrites": -1}
+            return {"problems": [NOTHING], "reason": NOTHING}
         problems = find_problems(draft, state)
+        if rest != draft:
+            problems.append("an answer and NOT FOUND together. Write the answer alone, or NOT FOUND alone")
         if problems:
             return {"problems": problems, "reason": ""}
         labels = list(dict.fromkeys(LABEL.findall(draft)))
@@ -274,12 +280,15 @@ def build(shop: Shop, model: BaseChatModel, checkpointer=None, search=policies.s
         }
 
     def hello(state: State) -> dict:
-        return {"status": "answered", "answer": HELLO}
+        return {"status": "answered", "reason": "", "answer": HELLO}
 
     # --- the map: every road is drawn here, the model cannot invent one ----------------------------
 
     def after_classify(state: State) -> str:
-        return {"policy": "retrieve", "human": "escalate", "other": "hello"}.get(state["intent"], "lookup")
+        # "other" is searched as well: a question sorted wrongly costs one search and not an answer
+        return {"policy": "retrieve", "other": "retrieve", "human": "escalate"}.get(
+            state["intent"], "lookup"
+        )
 
     def after_lookup(state: State) -> str:
         if state.get("reason"):
@@ -290,19 +299,21 @@ def build(shop: Shop, model: BaseChatModel, checkpointer=None, search=policies.s
 
     def after_check(state: State) -> str:
         if not state["problems"]:
-            return END
-        return "write" if state["rewrites"] < config.MAX_REWRITES else "escalate"
+            return END if state["status"] == "answered" else "retrieve"
+        if not state["reason"] and state["rewrites"] < config.MAX_REWRITES:
+            return "write"
+        return "hello" if state["intent"] == "other" and state["reason"] == NOTHING else "escalate"
 
     g = StateGraph(State)
     for node in (classify, lookup, retrieve, decide, pay, decline, write, check, escalate, hello):
         g.add_node(node.__name__, step(node.__name__, node))
     g.add_node("approve", approve)  # not timed: it would count the time the person needs
     g.add_edge(START, "classify")
-    g.add_conditional_edges("classify", after_classify, ["retrieve", "lookup", "escalate", "hello"])
+    g.add_conditional_edges("classify", after_classify, ["retrieve", "lookup", "escalate"])
     g.add_conditional_edges("lookup", after_lookup, ["decide", "retrieve", "write", "escalate", END])
     g.add_edge("retrieve", "write")
     g.add_edge("write", "check")
-    g.add_conditional_edges("check", after_check, ["write", "escalate", END])
+    g.add_conditional_edges("check", after_check, ["write", "retrieve", "hello", "escalate", END])
     g.add_conditional_edges(
         "decide", lambda s: "approve" if s["status"] == "approval" else END, ["approve", END]
     )

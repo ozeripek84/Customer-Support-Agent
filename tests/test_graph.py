@@ -53,6 +53,31 @@ def test_not_in_the_sources_goes_to_a_person_without_a_second_try(desk):
     assert nodes(state) == ["classify", "retrieve", "write", "check", "escalate"]
 
 
+def test_a_good_answer_with_not_found_behind_it_is_written_again(desk):
+    """Small models like to add NOT FOUND to a right answer. Throwing the answer away was a fault."""
+    agent = desk("policy", "It costs 9.50 pounds [S1]. NOT FOUND", "It costs 9.50 pounds [S1].")
+    state = agent.ask("t", "C01", "What does express delivery cost at any order value?")
+    assert state["status"] == "answered" and "NOT FOUND" not in state["answer"]
+    stubborn = desk(
+        "policy", "It costs 9.50 pounds [S1]. NOT FOUND", "It costs 9.50 pounds [S1]. NOT FOUND"
+    )
+    assert stubborn.ask("t", "C01", "Express delivery?")["status"] == "escalated"
+
+
+def test_a_question_sorted_as_order_still_finds_the_help_centre(desk):
+    agent = desk("order", "NOT FOUND", "Express delivery costs 9.50 pounds [S1].")
+    state = agent.ask("t", "C01", "What does express delivery cost at any order value?")
+    assert nodes(state) == ["classify", "lookup", "write", "check", "retrieve", "write", "check"]
+    assert state["status"] == "answered"
+
+
+def test_small_talk_gets_a_greeting_and_a_lost_question_gets_an_answer(desk):
+    state = desk("other", "NOT FOUND").ask("t", "C01", "Hi there!")
+    assert nodes(state)[-1] == "hello" and state["status"] == "answered"
+    agent = desk("other", "Express delivery costs 9.50 pounds [S1].")
+    assert "9.50" in agent.ask("t", "C01", "What does express delivery cost at any order value?")["answer"]
+
+
 def test_other_customers_order_looks_like_an_order_that_does_not_exist(desk):
     theirs = desk("order").ask("t", "C02", "What is in BK-1001?")
     nothing = desk("order").ask("t", "C02", "What is in BK-9999?")
