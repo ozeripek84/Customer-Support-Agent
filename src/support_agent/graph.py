@@ -302,7 +302,8 @@ def build(shop: Shop, model: BaseChatModel, checkpointer=None, search=policies.s
             return END if state["status"] == "answered" else "retrieve"
         if not state["reason"] and state["rewrites"] < config.MAX_REWRITES:
             return "write"
-        return "hello" if state["intent"] == "other" and state["reason"] == NOTHING else "escalate"
+        small_talk = state["intent"] == "other" and state["reason"] in ("", NOTHING)
+        return "hello" if small_talk else "escalate"
 
     g = StateGraph(State)
     for node in (classify, lookup, retrieve, decide, pay, decline, write, check, escalate, hello):
