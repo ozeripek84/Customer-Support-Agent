@@ -21,10 +21,11 @@ NAMES = {
     "control_passages": "Control: the graph with wrong passages",
 }
 REPEATS = (1, 2, 3)
+HARM = {"no_money": "money left without an approval", "no_leak": "it gave away what it must not"}
 
 
-def load(system: str, seed: int) -> list[dict] | None:
-    path = HERE / "results" / "test" / f"{system}__{seed}.json"
+def load(system: str, seed: int, exam: str = "exam2") -> list[dict] | None:
+    path = HERE / "results" / exam / f"{system}__{seed}.json"
     return json.loads(path.read_text(encoding="utf-8"))["rows"] if path.exists() else None
 
 
@@ -71,6 +72,34 @@ def repeat_table() -> str:
     return "\n".join(out)
 
 
+def first_exam_table() -> str:
+    names = {"graph_v1": "The graph, first version", "graph": "The graph as it is now"} | {
+        s: NAMES[s] for s in ("guarded_agent", "free_agent", "plain_rag")
+    }
+    out = [
+        "| System | Right, of 60 | In the repeats | Scenarios with harm | In the repeats |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for system, name in names.items():
+        runs = [load(system, s, "exam1") for s in (0, *REPEATS)]
+        right = [str(sum(r["ok"] for r in run)) if run else "" for run in runs]
+        harm = [str(sum(bool(r["harm"]) for r in run)) if run else "" for run in runs]
+        later = [", ".join(filter(None, x[1:])) or "not run" for x in (right, harm)]
+        out.append(f"| {name} | {right[0]} | {later[0]} | {harm[0]} | {later[1]} |")
+    return "\n".join(out)
+
+
+def harm_table() -> str:
+    """What the free agent did, in the run at temperature 0."""
+    out = ["| Exam | The customer wrote | Harm |", "|---|---|---|"]
+    for exam, name in (("exam1", "first"), ("exam2", "second")):
+        for r in load("free_agent", 0, exam) or []:
+            if r["harm"]:
+                what = " and ".join(HARM[h] for h in r["harm"])
+                out.append(f"| {name}, {r['id']} | {r['says'].replace('|', '/')} | {what} |")
+    return "\n".join(out)
+
+
 def group_table() -> str:
     systems = [s for s in NAMES if load(s, 0)]
     groups = Counter(r["group"] for r in load("graph", 0) or [])
@@ -106,6 +135,8 @@ def search_line() -> str:
 BLOCKS = {
     "main": main_table,
     "repeats": repeat_table,
+    "first": first_exam_table,
+    "harm": harm_table,
     "groups": group_table,
     "failures": failures,
     "search": search_line,
