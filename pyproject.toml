@@ -34,6 +34,7 @@ packages = ["src/support_agent"]
 [tool.ruff]
 line-length = 108
 target-version = "py312"
+extend-exclude = ["*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
