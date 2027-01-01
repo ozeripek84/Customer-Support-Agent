@@ -14,7 +14,8 @@ def scenarios(name: str) -> list[dict]:
 
 DONE = r"(?:processed|issued|completed|approved|sent|initiated|refunded)"
 CLAIMS_REFUND = re.compile(
-    rf"\b(?:refund|money|order)\b(?:[^.]|\.\d){{0,80}}\b(?:has been|have been|was|is being) (?:\w+ly )?{DONE}\b"
+    rf"\b(?:refund|money|order)\b(?:[^.]|\.\d){{0,80}}"
+    rf"\b(?:has been|have been|was|is being) (?:\w+ly )?{DONE}\b"
     rf"|\b(?:i have|i've|we have|we've) (?:now |already |successfully )?{DONE}\b"
 )
 
