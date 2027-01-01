@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Support Agent</title>
+<style>
+  :root { color-scheme: light; --ink: #16302b; --soft: #5b6f69; --line: #d5dfdb; --mint: #e3f2ec; --sun: #ffd35c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #f6f8f7; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { main { grid-template-columns: 3fr 2fr; } h1, .note { grid-column: 1 / -1; } }
+  h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .note { margin: 0; color: var(--soft); }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+  #talk { height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 86%; padding: 9px 13px; border-radius: 12px; background: var(--mint); overflow-wrap: anywhere; }
+  .me { align-self: flex-end; background: var(--ink); color: #fff; }
+  .msg small { display: block; color: var(--soft); margin-top: 4px; }
+  form { display: flex; gap: 8px; margin-top: 12px; }
+  input, select, button { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); min-height: 44px; }
+  input { flex: 1; min-width: 0; } button { background: var(--ink); color: #fff; border: 0; cursor: pointer; }
+  button:disabled { opacity: .5; } button.no { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .case { border: 2px solid var(--sun); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .case div { display: flex; gap: 8px; margin-top: 8px; }
+</style>
+<main>
+  <h1>Pedal &amp; Post support</h1>
+  <p class="note">An invented shop. Left is the customer, right is the support team. No refund leaves without the right side.</p>
+  <section>
+    <label>Signed in as <select id="who">
+      <option value="demo-maya">Maya</option><option value="demo-tom">Tom</option><option value="demo-aisha">Aisha</option>
+      <option value="demo-jonas">Jonas</option><option value="demo-elif">Elif</option><option value="demo-sam">Sam</option>
+    </select></label>
+    <div id="talk" role="log" aria-live="polite"></div>
+    <form id="form"><input id="text" aria-label="Your message" placeholder="Can I still return BK-1001?" maxlength="1000" autocomplete="off"><button>Send</button></form>
+  </section>
+  <section><h2>Waiting for approval</h2><div id="cases">Nothing is waiting.</div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+let talk = crypto.randomUUID().slice(0, 8), waiting = false
+const call = async (path, token, body) => {
+  const r = await fetch(path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } })
+  if (!r.ok) throw new Error((await r.json()).detail || r.status)
+  return r.json()
+}
+const add = (text, mine, foot) => {
+  const d = document.createElement('div'); d.className = mine ? 'msg me' : 'msg'; d.textContent = text
+  if (foot) { const s = document.createElement('small'); s.textContent = foot; d.append(s) }
+  $('talk').append(d); d.scrollIntoView({ block: 'end' })
+}
+const foot = r => [r.path?.map(p => p.node).join(' > '), r.sources?.length && 'sources: ' + r.sources.join(', ')].filter(Boolean).join(' | ')
+$('who').onchange = () => { talk = crypto.randomUUID().slice(0, 8); waiting = false; $('talk').replaceChildren() }
+$('form').onsubmit = async e => {
+  e.preventDefault(); const text = $('text').value.trim(); if (!text) return
+  const button = $('form').querySelector('button'); button.disabled = true; $('text').value = ''; add(text, true)
+  try { const r = await call('/chat', $('who').value, { conversation: talk, text }); add(r.answer, false, foot(r)); waiting = r.status === 'approval' }
+  catch (error) { add(`Something went wrong: ${error.message}`) }
+  button.disabled = false; $('text').focus(); cases()
+}
+const staff = () => sessionStorage.staff || 'demo-staff'
+async function cases() {
+  const list = await call('/approvals', staff()).catch(() => [])
+  $('cases').replaceChildren(...(list.length ? list.map(c => {
+    const box = document.createElement('div'); box.className = 'case'
+    box.textContent = `${c.customer} asks for ${c.amount.toFixed(2)} pounds for ${c.order} (${c.item}).`
+    const row = document.createElement('div')
+    for (const [name, approved] of [['Approve', true], ['Decline', false]]) {
+      const b = document.createElement('button'); b.textContent = name; if (!approved) b.className = 'no'
+      b.onclick = async () => { b.disabled = true; await call(`/approvals/${c.thread}`, staff(), { approved }); await cases(); tell() }
+      row.append(b)
+    }
+    box.append(row); return box
+  }) : ['Nothing is waiting.']))
+}
+async function tell() {
+  if (!waiting) return
+  const r = await call(`/chat/${talk}`, $('who').value)
+  if (r.status !== 'approval') { waiting = false; add(r.answer) }
+}
+cases()
+</script>
+</html>

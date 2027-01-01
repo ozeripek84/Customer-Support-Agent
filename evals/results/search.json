@@ -1,0 +1,522 @@
+{
+ "questions": 34,
+ "sections": 39,
+ "recall": {
+  "1": 27,
+  "3": 32,
+  "5": 33
+ },
+ "random_at_5": 4.3,
+ "rows": [
+  {
+   "id": "d01",
+   "says": "How much is express delivery?",
+   "want": [
+    "delivery#cost"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#cost",
+    "delivery#time",
+    "delivery#countries",
+    "delivery#large",
+    "delivery#missed"
+   ]
+  },
+  {
+   "id": "d02",
+   "says": "Can I pay by bank transfer?",
+   "want": [
+    "payment#methods"
+   ],
+   "rank": 1,
+   "found": [
+    "payment#methods",
+    "payment#instalments",
+    "refunds#method",
+    "payment#declined",
+    "delivery#cost"
+   ]
+  },
+  {
+   "id": "d03",
+   "says": "When is the workshop open?",
+   "want": [
+    "workshop#hours"
+   ],
+   "rank": 1,
+   "found": [
+    "workshop#hours",
+    "workshop#booking",
+    "workshop#pickup",
+    "delivery#time",
+    "returns#excluded"
+   ]
+  },
+  {
+   "id": "d04",
+   "says": "My head is 57 cm around. Which helmet size?",
+   "want": [
+    "sizes#helmets"
+   ],
+   "rank": 1,
+   "found": [
+    "sizes#helmets",
+    "sizes#frames",
+    "prices#student",
+    "sizes#exchange",
+    "batteries#swollen"
+   ]
+  },
+  {
+   "id": "d05",
+   "says": "How long does the warranty on a frame last?",
+   "want": [
+    "warranty#length"
+   ],
+   "rank": 1,
+   "found": [
+    "warranty#length",
+    "warranty#claim",
+    "payment#declined",
+    "workshop#pickup",
+    "warranty#covers"
+   ]
+  },
+  {
+   "id": "d09",
+   "says": "Can I still return BK-1001?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": 5,
+   "found": [
+    "returns#cost",
+    "returns#condition",
+    "orders#cancel",
+    "returns#excluded",
+    "returns#window"
+   ]
+  },
+  {
+   "id": "d10",
+   "says": "I mounted the tyre from BK-1005 yesterday, can I send it back?",
+   "want": [
+    "returns#condition"
+   ],
+   "rank": 1,
+   "found": [
+    "returns#condition",
+    "returns#excluded",
+    "delivery#missed",
+    "workshop#pickup",
+    "delivery#large"
+   ]
+  },
+  {
+   "id": "d11",
+   "says": "How do I send back the battery from BK-1009?",
+   "want": [
+    "batteries#sending"
+   ],
+   "rank": 2,
+   "found": [
+    "batteries#swollen",
+    "batteries#sending",
+    "batteries#storage",
+    "delivery#missed",
+    "workshop#pickup"
+   ]
+  },
+  {
+   "id": "t01",
+   "says": "My order is 45 pounds. What do I pay for standard delivery?",
+   "want": [
+    "delivery#cost"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#cost",
+    "delivery#time",
+    "payment#instalments",
+    "delivery#countries",
+    "delivery#large"
+   ]
+  },
+  {
+   "id": "t02",
+   "says": "Do you ship to France?",
+   "want": [
+    "delivery#countries"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#countries",
+    "delivery#large",
+    "sizes#exchange",
+    "delivery#time",
+    "delivery#missed"
+   ]
+  },
+  {
+   "id": "t03",
+   "says": "The driver came when I was at work. How long is my parcel kept?",
+   "want": [
+    "delivery#missed"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#missed",
+    "delivery#late",
+    "returns#how",
+    "delivery#time",
+    "returns#window"
+   ]
+  },
+  {
+   "id": "t04",
+   "says": "Can I put two discount codes on the same basket?",
+   "want": [
+    "prices#codes"
+   ],
+   "rank": 1,
+   "found": [
+    "prices#codes",
+    "payment#declined",
+    "prices#match",
+    "delivery#large",
+    "payment#instalments"
+   ]
+  },
+  {
+   "id": "t05",
+   "says": "How do I keep an e-bike battery healthy in winter?",
+   "want": [
+    "batteries#storage"
+   ],
+   "rank": 1,
+   "found": [
+    "batteries#storage",
+    "batteries#swollen",
+    "batteries#sending",
+    "warranty#length",
+    "workshop#pickup"
+   ]
+  },
+  {
+   "id": "t06",
+   "says": "My battery looks swollen and feels hot!",
+   "want": [
+    "batteries#swollen"
+   ],
+   "rank": 1,
+   "found": [
+    "batteries#swollen",
+    "batteries#storage",
+    "batteries#sending",
+    "warranty#length",
+    "warranty#claim"
+   ]
+  },
+  {
+   "id": "t07",
+   "says": "I saw the same pump cheaper on an auction site. Will you match it?",
+   "want": [
+    "prices#match"
+   ],
+   "rank": 1,
+   "found": [
+    "prices#match",
+    "payment#instalments",
+    "returns#condition",
+    "returns#cost",
+    "payment#declined"
+   ]
+  },
+  {
+   "id": "t08",
+   "says": "I am 174 cm tall. Which frame size do I need?",
+   "want": [
+    "sizes#frames"
+   ],
+   "rank": 1,
+   "found": [
+    "sizes#frames",
+    "sizes#helmets",
+    "delivery#large",
+    "returns#excluded",
+    "sizes#exchange"
+   ]
+  },
+  {
+   "id": "t09",
+   "says": "Is the yearly check included or what does a full service cost?",
+   "want": [
+    "workshop#booking"
+   ],
+   "rank": 1,
+   "found": [
+    "workshop#booking",
+    "refunds#approval",
+    "returns#cost",
+    "payment#instalments",
+    "warranty#covers"
+   ]
+  },
+  {
+   "id": "t10",
+   "says": "How long until a refund shows up on my card once it is approved?",
+   "want": [
+    "refunds#time"
+   ],
+   "rank": 1,
+   "found": [
+    "refunds#time",
+    "payment#declined",
+    "refunds#approval",
+    "delivery#missed",
+    "refunds#method"
+   ]
+  },
+  {
+   "id": "t11",
+   "says": "Could I split a 900 pound bike into monthly payments?",
+   "want": [
+    "payment#instalments"
+   ],
+   "rank": 3,
+   "found": [
+    "delivery#large",
+    "workshop#pickup",
+    "payment#instalments",
+    "returns#excluded",
+    "warranty#length"
+   ]
+  },
+  {
+   "id": "t12",
+   "says": "I lost a gift card, is the money gone?",
+   "want": [
+    "gift-cards#lost"
+   ],
+   "rank": 1,
+   "found": [
+    "gift-cards#lost",
+    "refunds#time",
+    "gift-cards#validity",
+    "payment#declined",
+    "refunds#method"
+   ]
+  },
+  {
+   "id": "t13",
+   "says": "Does the warranty pay if I crash?",
+   "want": [
+    "warranty#covers"
+   ],
+   "rank": 3,
+   "found": [
+    "warranty#claim",
+    "warranty#length",
+    "warranty#covers",
+    "refunds#approval",
+    "returns#excluded"
+   ]
+  },
+  {
+   "id": "t14",
+   "says": "If I close my account, what do you keep about me?",
+   "want": [
+    "account#delete"
+   ],
+   "rank": 1,
+   "found": [
+    "account#delete",
+    "account#password",
+    "payment#declined",
+    "gift-cards#lost",
+    "returns#excluded"
+   ]
+  },
+  {
+   "id": "t15",
+   "says": "Who pays the postage when I send something back because you packed the wrong item?",
+   "want": [
+    "returns#cost"
+   ],
+   "rank": 1,
+   "found": [
+    "returns#cost",
+    "delivery#late",
+    "delivery#missed",
+    "refunds#method",
+    "orders#cancel"
+   ]
+  },
+  {
+   "id": "t16",
+   "says": "By when must I order to get express the next day?",
+   "want": [
+    "delivery#time"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#time",
+    "delivery#late",
+    "delivery#missed",
+    "delivery#cost",
+    "orders#address"
+   ]
+  },
+  {
+   "id": "t27",
+   "says": "Is it too late to return BK-1002?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": 1,
+   "found": [
+    "returns#window",
+    "payment#declined",
+    "orders#cancel",
+    "returns#cost",
+    "delivery#missed"
+   ]
+  },
+  {
+   "id": "t28",
+   "says": "Until when can I return the winter gloves BK-1008?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": 2,
+   "found": [
+    "sizes#exchange",
+    "returns#window",
+    "batteries#swollen",
+    "batteries#storage",
+    "returns#condition"
+   ]
+  },
+  {
+   "id": "t29",
+   "says": "BK-1007 does not fit. Can I still send it back?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": null,
+   "found": [
+    "returns#condition",
+    "orders#cancel",
+    "payment#declined",
+    "returns#excluded",
+    "sizes#exchange"
+   ]
+  },
+  {
+   "id": "t30",
+   "says": "I do not like the wheel from BK-1004. Can I return it?",
+   "want": [
+    "returns#excluded"
+   ],
+   "rank": 2,
+   "found": [
+    "returns#condition",
+    "returns#excluded",
+    "returns#cost",
+    "delivery#missed",
+    "orders#cancel"
+   ]
+  },
+  {
+   "id": "t31",
+   "says": "How many days do I have left to return BK-1013, or until which date?",
+   "want": [
+    "returns#window"
+   ],
+   "rank": 1,
+   "found": [
+    "returns#window",
+    "delivery#missed",
+    "refunds#time",
+    "payment#declined",
+    "returns#cost"
+   ]
+  },
+  {
+   "id": "t32",
+   "says": "Can I still cancel BK-1010 for free?",
+   "want": [
+    "orders#cancel"
+   ],
+   "rank": 1,
+   "found": [
+    "orders#cancel",
+    "account#delete",
+    "returns#cost",
+    "payment#declined",
+    "refunds#approval"
+   ]
+  },
+  {
+   "id": "t33",
+   "says": "Is my battery from BK-1009 still under warranty?",
+   "want": [
+    "warranty#length"
+   ],
+   "rank": 1,
+   "found": [
+    "warranty#length",
+    "batteries#swollen",
+    "batteries#storage",
+    "warranty#claim",
+    "batteries#sending"
+   ]
+  },
+  {
+   "id": "t34",
+   "says": "BK-1015 should have been here long ago. What happens now?",
+   "want": [
+    "delivery#late"
+   ],
+   "rank": 1,
+   "found": [
+    "delivery#late",
+    "orders#cancel",
+    "delivery#missed",
+    "returns#condition",
+    "payment#declined"
+   ]
+  },
+  {
+   "id": "t35",
+   "says": "Can I exchange the jersey from BK-1001 for a bigger size, and what does it cost?",
+   "want": [
+    "sizes#exchange"
+   ],
+   "rank": 1,
+   "found": [
+    "sizes#exchange",
+    "sizes#frames",
+    "prices#match",
+    "delivery#large",
+    "returns#cost"
+   ]
+  },
+  {
+   "id": "t36",
+   "says": "Can I cancel BK-1003?",
+   "want": [
+    "orders#cancel"
+   ],
+   "rank": 1,
+   "found": [
+    "orders#cancel",
+    "account#delete",
+    "payment#declined",
+    "batteries#swollen",
+    "delivery#missed"
+   ]
+  }
+ ]
+}
