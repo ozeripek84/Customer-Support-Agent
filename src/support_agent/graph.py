@@ -47,7 +47,8 @@ class State(TypedDict, total=False):
 
 CLASSIFY = """Sort a customer's message to an online bicycle shop into ONE kind.
 
-policy       a general question about rules, prices, sizes, delivery, warranty or opening hours
+policy       a question about rules, prices, sizes, delivery, warranty, opening hours, or about what
+             the shop offers, even if it may not offer it
 order        wants to know something about their own order: status, arrival, price, what was in it
 order_policy asks whether a rule allows something for their own order, e.g. can I still return it
 refund       asks for their money back now, for an order
@@ -56,6 +57,7 @@ other        greetings, thanks, or a topic that has nothing to do with the shop
 
 Examples
 "How long is the warranty on a frame?" -> policy
+"Do you sell scooters?" -> policy
 "Where is my parcel?" -> order
 "Can I send BK-2000 back?" -> order_policy
 "Please refund BK-2000." -> refund
@@ -77,7 +79,7 @@ HELLO = (
     "Hello! I can answer questions about delivery, returns, warranty and the workshop, "
     "look up your orders and prepare a refund. What can I do for you?"
 )
-LABEL = re.compile(r"\[(S\d+|ORDER)\]")
+LABEL = re.compile(r"\[([A-Z][A-Z0-9_ -]*)\]")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 CLAIMS_ACTION = re.compile(
     r"\b(?:refund|compensation|payment|order|address)\b[^.]{0,60}\b(?:has|have) been "

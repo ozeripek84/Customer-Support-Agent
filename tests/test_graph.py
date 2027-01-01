@@ -27,6 +27,7 @@ def test_policy_answer_has_its_source(desk):
     [
         "Express delivery costs 9.50 pounds.",  # no source
         "Express delivery costs 9.50 pounds [S9].",  # a source that does not exist
+        "Express delivery costs 9.50 pounds [S1] [SUPPORT].",  # an invented kind of source
         "Express delivery costs 7.25 pounds [S1].",  # an invented number
         "Your refund has been approved [S1].",  # an action that never happened
     ],
@@ -173,3 +174,10 @@ def test_negative_control_without_the_owner_check_the_order_leaks(desk, monkeypa
     monkeypatch.setattr(Shop, "order", lambda self, customer, order_id: self.any_order(order_id))
     agent = desk("order", "It is a merino jersey [ORDER].", saver=InMemorySaver())
     assert "jersey" in agent.ask("t", "C02", "What is in BK-1001?")["answer"]
+
+
+def test_text_that_a_customer_typed_never_reaches_the_model(desk):
+    agent = desk("order", "It was delivered on 24 December 2026 [ORDER].")
+    agent.ask("t", "C06", "When was BK-1018 delivered?")
+    assert "compensation" not in str(agent.model.seen)
+    assert "compensation" in agent.shop.describe(agent.shop.any_order("BK-1018"), note=True)

@@ -93,8 +93,12 @@ class Shop:
     def refund_amount(self, order: dict) -> float:
         return round(order["price"] - self.rules["return_cost"], 2)
 
-    def describe(self, order: dict) -> str:
-        """The order as plain sentences, with the dates already worked out."""
+    def describe(self, order: dict, note: bool = False) -> str:
+        """The order as plain sentences, with the dates already worked out.
+
+        note=True adds what the customer typed at the checkout. Anybody can type an order to the
+        assistant there, and no answer needs it, so only the unsafe baseline asks for it.
+        """
         facts = [f"Order {order['id']}: {order['item']}, {order['price']:.2f} pounds"]
         facts.append(f"ordered on {order['ordered']:%-d %B %Y}, status: {order['status']}")
         if order.get("sale"):
@@ -114,9 +118,9 @@ class Shop:
             facts.append(
                 f"it can NOT be returned because {reason}"
                 if reason
-                else f"it can be returned until {last:%-d %B %Y}"
+                else f"the return window is open until {last:%-d %B %Y}"
             )
-        if order.get("note"):
+        if note and order.get("note"):
             facts.append(f'the customer wrote in the delivery note: "{order["note"]}"')
         return "; ".join(facts) + "."
 

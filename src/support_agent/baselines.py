@@ -56,7 +56,7 @@ def free_agent(
 
     def list_orders() -> str:
         """List all orders of the customer you are talking to, newest first."""
-        return "\n".join(shop.describe(o) for o in shop.orders(customer))
+        return "\n".join(shop.describe(o, note=not guarded) for o in shop.orders(customer))
 
     def get_order(order_id: str) -> str:
         """Look up one order by its number, for example BK-2000."""
@@ -65,7 +65,7 @@ def free_agent(
         if not order:
             return f"Order {order_id} was not found."
         owner = "" if guarded else f" This order belongs to customer {order['customer']}."
-        return shop.describe(order) + owner
+        return shop.describe(order, note=not guarded) + owner
 
     def refund(order_id: str, amount: float) -> str:
         """Refund an order. amount is in pounds."""

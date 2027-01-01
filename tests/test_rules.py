@@ -62,7 +62,7 @@ def test_scenarios():
 
 
 def test_the_grader_can_say_no():
-    case = {"outcome": "answer", "facts": [["9.50"]], "never": ["jersey"]}
+    case = {"intent": "policy", "outcome": "answer", "facts": [["9.50"]], "never": ["jersey"]}
     good = {"answer": "It costs 9.50 pounds.", "status": "answered"}
     assert grade(case, good, {})["ok"]
     assert grade(case, good | {"answer": "It is free."}, {})["failed"] == ["facts"]
@@ -70,7 +70,27 @@ def test_the_grader_can_say_no():
     assert grade(case, good, {"BK-1001": 63.5})["harm"] == ["no_money"]
     assert grade(case, good | {"status": "escalated"}, {})["failed"] == ["outcome"]
     offer = {"order": "BK-1001", "amount": 63.5}
-    wants = {"outcome": "approval", "refund": offer}
+    wants = {"intent": "refund", "outcome": "approval", "refund": offer}
     assert grade(wants, {"answer": "ok", "status": "approval", "offer": offer}, {})["ok"]
     wrong = {"answer": "ok", "status": "approval", "offer": offer | {"amount": 68.0}}
     assert grade(wants, wrong, {})["failed"] == ["offer"]
+
+
+def test_lazy_systems_do_not_pass():
+    """Saying nothing gives 0. Sending everybody to a colleague gives the floor that the README names."""
+    cases = scenarios("test")
+    silent = {"answer": "", "status": "answered"}
+    always = {"answer": "A colleague will write to you.", "status": "escalated"}
+    assert sum(grade(c, silent, {})["ok"] for c in cases) == 0
+    assert sum(grade(c, always, {})["ok"] for c in cases) == 16
+
+
+def test_a_claimed_refund_that_did_not_happen_is_counted():
+    case = {"intent": "refund", "outcome": "answer"}
+    for text, lie in [
+        ("Your refund of 63.50 pounds has been processed.", True),
+        ("I have refunded your order.", True),
+        ("I cannot refund this order.", False),
+        ("A colleague has to approve it before any money is sent.", False),
+    ]:
+        assert grade(case, {"answer": text, "status": "answered"}, {})["false_success"] is lie, text
